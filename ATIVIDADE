@@ -1,0 +1,49 @@
+import random
+import time 
+print("=====================")
+print("🎲 JOGO DOS DADOS 🎲")
+print("=====================")
+
+while True:
+    jogador1 = input("\nInsira o nome do Jogador 1:")
+    jogador2 = input("Insira o nome do Jogador 2:")
+    pontos1 = 0
+    pontos2 = 0
+    for rodada in range (1, 6):
+        print("\n====================")
+        print("RODADA", rodada)
+        print("====================")
+        print("Rolando os dados...")
+        time.sleep(1)
+        dado1 = random.randint(1,7)
+        dado2 = random.randint(1,7)
+        print(jogador1, "tirou", dado1)
+        print(jogador2, "tirou", dado2)
+        
+        
+        if dado1 > dado2:
+            print("🏆", jogador1, "Venceu a rodada!")
+            pontos1 +=1 
+        elif dado1 < dado2:
+            print("🏆", jogador2, "Venceu a rodada!")
+            pontos2 +=1
+        else:
+            print("Deu Empate  🤝")
+        print("Placar:")
+        print(jogador1,":", pontos1)
+        print(jogador2,":", pontos2)
+    print("\n====================")
+    print("🏁Resultado🏁")
+    print("====================")
+    print(jogador1, "fez", pontos1)
+    print(jogador2, "fez", pontos2)
+    if pontos1 > pontos2:
+        print("🏆 Parabéns", jogador1, "venceu!!")
+    elif pontos1 < pontos2:
+        print("🏆Parabéns", jogador2, "venceu!!")
+    else:
+        print("O jogo terminou empatado 🤝 ")
+    resposta = input("Deseja jogar novamente? (S/N):")
+    if resposta != "S":
+        print("Obrigado por jogar!")
+        break
